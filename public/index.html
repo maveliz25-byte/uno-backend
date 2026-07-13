@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNO Multijugador</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>✦ UNO ONLINE ✦</h1>
+
+    <div id="setup-screen">
+        <h3>Ingresa tu Nombre</h3>
+        <input type="text" id="username-input" placeholder="Ej: Carlos" maxlength="12">
+        <button id="btn-join">Unirse a la Partida</button>
+    </div>
+
+    <div id="waiting-screen" class="hidden">
+        <h3>Esperando jugadores (Mínimo 4)...</h3>
+        <ul id="players-list" style="text-align: left; font-size: 18px;"></ul>
+    </div>
+
+    <div id="game-screen" class="hidden">
+        <div class="panel-info">
+            <div> Sentido: <span id="info-direction">➡️</span></div>
+            <div>Turno de: <b id="info-turn-name" style="color: #ffaa00;">-</b></div>
+            <div>¿Es tu turno?: <span id="info-my-turn">No</span></div>
+        </div>
+
+        <div id="action-log" class="log-box">Esperando jugadas...</div>
+
+        <div class="mesa">
+            <div>
+                <p style="text-align:center; margin:5px;">Mazo</p>
+                <div id="deck" class="deck-pile">UNO</div>
+            </div>
+            <div>
+                <p style="text-align:center; margin:5px;">Mesa</p>
+                <div id="top-card" class="carta"></div>
+            </div>
+        </div>
+
+        <h3>Tu Mano</h3>
+        <div id="my-hand" class="mano"></div>
+
+        <div id="uno-buttons" class="botonera-uno hidden">
+            <button id="btn-cantar-uno" class="btn-uno">⚡ Gritar ¡UNO! (Si te queda 1 carta)</button>
+            <button id="btn-cantar-corte" class="btn-corte">🔥 Gritar ¡CORTE! (Denunciar descuidado)</button>
+        </div>
+    </div>
+
+    <div id="color-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Elige el nuevo color:</h2>
+            <div class="color-picker-grid">
+                <button class="btn-pick" style="background:var(--rojo); color:white;" onclick="selectColor('Rojo')">Rojo</button>
+                <button class="btn-pick" style="background:var(--amarillo); color:black;" onclick="selectColor('Amarillo')">Amarillo</button>
+                <button class="btn-pick" style="background:var(--verde); color:white;" onclick="selectColor('Verde')">Verde</button>
+                <button class="btn-pick" style="background:var(--azul); color:white;" onclick="selectColor('Azul')">Azul</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="popup-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 style="color: #ff5555;">¡ATENCIÓN!</h2>
+            <p id="popup-message" style="font-size: 18px; margin: 20px 0;"></p>
+            <button id="btn-popup-accept" style="background: #55aa55; color: white;">Entendido / Aceptar</button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // CONFIGURACIÓN - Cambia esto para producción
+        // En desarrollo (mismo host), déjalo en null.
+        // En producción, pon la URL de tu backend en Render:
+        //   window.BACKEND_HOST = "tu-backend.onrender.com";
+        // ============================================================
+        window.BACKEND_HOST = null;
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

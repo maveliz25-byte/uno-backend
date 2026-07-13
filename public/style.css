@@ -1,0 +1,213 @@
+:root {
+    --rojo: #ff5555;
+    --amarillo: #ffaa00;
+    --verde: #55aa55;
+    --azul: #5555ff;
+    --comodin: #222222;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1c2024;
+    color: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 { 
+    color: #ffaa00; 
+    text-shadow: 2px 2px #ff5555; 
+    margin-bottom: 10px; 
+}
+
+.hidden { 
+    display: none !important; 
+}
+
+/* Pantalla de Inicio / Espera */
+#setup-screen, #waiting-screen {
+    background: #2a3036;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    margin-top: 50px;
+}
+
+input, button {
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: none;
+    margin: 10px 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+input { 
+    background: #3e464f; 
+    color: white; 
+}
+
+button { 
+    background: #ffaa00; 
+    color: #1c2024; 
+    font-weight: bold; 
+    cursor: pointer; 
+    transition: 0.2s; 
+}
+
+button:hover { 
+    background: #ffc244; 
+    transform: scale(1.02); 
+}
+
+/* Tablero de Juego */
+#game-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+}
+
+.panel-info {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    background: #2a3036;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.log-box {
+    background: #14171a;
+    padding: 10px;
+    width: 100%;
+    border-radius: 6px;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #9eccfa;
+    border-left: 5px solid #5555ff;
+}
+
+/* Representación de las Cartas */
+.mesa {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+    align-items: center;
+}
+
+.deck-pile {
+    width: 100px;
+    height: 150px;
+    background: radial-gradient(circle, #ff5555 60%, #cc0000 100%);
+    border: 4px solid white;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+}
+
+.carta {
+    width: 100px;
+    height: 150px;
+    border-radius: 10px;
+    border: 4px solid white;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 18px;
+    color: white;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    user-select: none;
+}
+
+.carta.clickable { 
+    cursor: pointer; 
+    transition: 0.2s; 
+}
+
+.carta.clickable:hover { 
+    transform: translateY(-15px) scale(1.05); 
+    z-index: 10; 
+}
+
+.color-Rojo { background: var(--rojo); }
+.color-Amarillo { background: var(--amarillo); color: #222; text-shadow: none; }
+.color-Verde { background: var(--verde); }
+.color-Azul { background: var(--azul); }
+.color-Comodín { background: var(--comodin); }
+
+.mano {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    background: rgba(42, 48, 54, 0.5);
+    padding: 20px;
+    border-radius: 12px;
+    width: 100%;
+}
+
+/* Botoneras Especiales de UNO y Corte */
+.botonera-uno {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    width: 100%;
+}
+.btn-uno { background: #ff5555; color: white; }
+.btn-corte { background: #5555ff; color: white; }
+
+/* Modales / Popups */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: #2a3036;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+}
+
+.color-picker-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 15px;
+}
+.btn-pick { 
+    height: 60px; 
+    border-radius: 6px; 
+    font-weight: bold; 
+    font-size: 18px; 
+    cursor: pointer;
+}
